@@ -1,0 +1,127 @@
+# 说明
+# - 这是运行：python3 src/langgraph_ark_demo/main.py 的完整终端输出（包含 ANSI 颜色码）。
+# - 本项目在检测到 stdout 是 TTY 时才会输出颜色（见 main.py 的 _colorize）。
+# - 建议用支持 ANSI 的方式查看：
+#     - macOS/Linux: less -R main_run_output_ansi.log
+#     - 直接 cat 可能看不到颜色；在 GitHub 网页中会看到转义序列，不会渲染颜色。
+#
+# 快速读懂输出的要点
+# - [当前消息数] N：当前 State 里的 messages 总条数。
+# - (HumanMessage)：用户输入的 prompt。
+# - (AIMessage)：模型回复；若出现 tool_call = xxx({...}) 表示模型请求调用工具。
+# - (ToolMessage)：工具返回结果；可能一次出现多条（并行调用多个工具）。
+# - usage_metadata：本次调用的 token 用量统计。
+#
+
+[当前消息数] 1
+(HumanMessage) [Prompt]  介绍一下腾讯
+
+[当前消息数] 2
+(AIMessage) [LLM]
+我需要调用top_internet_giant_profile工具来获取腾讯的公司简介。
+tool_call =  top_internet_giant_profile({'company': '腾讯'})
+usage_metadata =  {'input_tokens': 642, 'output_tokens': 189, 'total_tokens': 831, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 135}}
+
+[当前消息数] 3
+(ToolMessage) Tool Return:
+腾讯（Tencent）：中国科技巨头，核心业务涵盖社交（微信/QQ）、游戏、金融科技与企业服务、广告等。
+
+[当前消息数] 4
+(AIMessage) [LLM]
+腾讯（Tencent）是中国科技巨头，核心业务涵盖社交（微信/QQ）、游戏、金融科技与企业服务、广告等。
+usage_metadata =  {'input_tokens': 738, 'output_tokens': 140, 'total_tokens': 878, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 109}}
+----------------------------------------
+
+[当前消息数] 5
+(HumanMessage) [Prompt]  计算 (23 + 17) * 4
+
+[当前消息数] 6
+(AIMessage) [LLM]
+我需要调用calculator工具来计算这个数学表达式。
+tool_call =  calculator({'code': '(23 + 17)*4'})
+usage_metadata =  {'input_tokens': 792, 'output_tokens': 160, 'total_tokens': 952, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 110}}
+
+[当前消息数] 7
+(ToolMessage) Tool Return:
+160
+
+[当前消息数] 8
+(AIMessage) [LLM]
+计算结果为160。
+usage_metadata =  {'input_tokens': 856, 'output_tokens': 8, 'total_tokens': 864, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 1}}
+----------------------------------------
+
+[当前消息数] 9
+(HumanMessage) [Prompt]  北京和上海现在天气怎么样？
+
+[当前消息数] 10
+(AIMessage) [LLM]
+我需要调用get_weather工具分别查询北京和上海的当前天气。
+tool_call =  get_weather({'city': '北京'})
+tool_call =  get_weather({'city': '上海'})
+usage_metadata =  {'input_tokens': 881, 'output_tokens': 191, 'total_tokens': 1072, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 125}}
+
+[当前消息数] 12
+(ToolMessage) Tool Return:
+城市：北京，重庆市，中国
+时间：2026-01-14T04:45
+气温：5.6°C
+风速：4.3 km/h，风向：85°
+天气：局部多云
+(ToolMessage) Tool Return:
+城市：上海，上海市，中国
+时间：2026-01-14T04:45
+气温：6.2°C
+风速：8.0 km/h，风向：162°
+天气：晴
+
+[当前消息数] 13
+(AIMessage) [LLM]
+北京当前天气：局部多云，气温5.6°C，风速4.3 km/h，风向85°（时间：2026-01-14T04:45）
+上海当前天气：晴，气温6.2°C，风速8.0 km/h，风向162°（时间：2026-01-14T04:45）
+usage_metadata =  {'input_tokens': 1066, 'output_tokens': 90, 'total_tokens': 1156, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 1}}
+----------------------------------------
+
+[当前消息数] 14
+(HumanMessage) [Prompt]  介绍一下 Google、字节、阿里、Apple这几家公司
+
+[当前消息数] 15
+(AIMessage) [LLM]
+我需要调用top_internet_giant_profile工具分别获取Google、字节跳动、阿里巴巴、Apple这几家公司的简介。
+tool_call =  top_internet_giant_profile({'company': 'Google'})
+tool_call =  top_internet_giant_profile({'company': '字节跳动'})
+tool_call =  top_internet_giant_profile({'company': '阿里巴巴'})
+tool_call =  top_internet_giant_profile({'company': 'Apple'})
+usage_metadata =  {'input_tokens': 1178, 'output_tokens': 288, 'total_tokens': 1466, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 158}}
+
+[当前消息数] 19
+(ToolMessage) Tool Return:
+Google（Alphabet）：美国科技公司，核心业务包括搜索、广告、Android、YouTube 与云服务等。
+(ToolMessage) Tool Return:
+字节跳动（ByteDance）：中国科技公司，以内容分发与短视频产品著称，业务涵盖广告、内容生态与多元化应用。
+(ToolMessage) Tool Return:
+阿里巴巴（Alibaba）：中国互联网与电商巨头，业务包括电商平台、云计算、物流与本地生活等。
+(ToolMessage) Tool Return:
+Apple：美国科技公司，核心产品包括 iPhone、Mac、iPad、可穿戴设备与服务生态（App Store、iCloud 等）。
+
+[当前消息数] 20
+(AIMessage) [LLM]
+- Google（Alphabet）：美国科技公司，核心业务包括搜索、广告、Android、YouTube 与云服务等。
+- 字节跳动（ByteDance）：中国科技公司，以内容分发与短视频产品著称，业务涵盖广告、内容生态与多元化应用。
+- 阿里巴巴（Alibaba）：中国互联网与电商巨头，业务包括电商平台、云计算、物流与本地生活等。
+- Apple：美国科技公司，核心产品包括 iPhone、Mac、iPad、可穿戴设备与服务生态（App Store、iCloud 等）。
+usage_metadata =  {'input_tokens': 1442, 'output_tokens': 121, 'total_tokens': 1563, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 1}}
+----------------------------------------
+
+[当前消息数] 21
+(HumanMessage) [Prompt]  我前面问了哪几个问题？
+
+[当前消息数] 22
+(AIMessage) [LLM]
+你前面问的问题依次是：
+1. 介绍一下腾讯
+2. 计算 (23 + 17) * 4
+3. 北京和上海现在天气怎么样？
+4. 介绍一下 Google、字节、阿里、Apple这几家公司
+usage_metadata =  {'input_tokens': 1581, 'output_tokens': 172, 'total_tokens': 1753, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 114}}
+----------------------------------------
