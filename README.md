@@ -86,13 +86,23 @@ export LLM_TEMPERATURE="0.2"
 
 ## 运行 Demo
 
-
 ```bash
 python3 src/langgraph_ark_demo/main.py
 ```
 
+### 测试用例（5个prompt）
+
+`main.py` 里测试了 5 个 prompt，以便能看到“工具调用、并行工具、记忆”这些典型行为（见 [main.py](src/langgraph_ark_demo/main.py#L79-L86)）：
+
+1. `介绍一下腾讯`：演示调用公司简介工具 `top_internet_giant_profile`
+2. `计算 (23 + 17) * 4`：演示调用计算器工具 `calculator`
+3. `北京和上海现在天气怎么样？`：演示调用天气工具 `get_weather`
+4. `介绍一下 Google、字节、阿里、Apple这几家公司`：演示同一轮里并行调用多个工具（多次公司简介查询）以及调用出错重试机制
+5. `我前面问了哪几个问题？`：演示同一 `thread_id` 下如何利用历史 `messages` 的记忆
+
+
 示例输出（建议先看一遍，你会很快“对上号”；包含 ANSI 颜色码，便于对照理解每一步发生了什么）：
-- 文件：[`main_run_output_ansi.log`](main_run_output_ansi.log)
+- log文件：[`main_run_output_ansi.log`](main_run_output_ansi.log)
 - 推荐查看方式：`less -R main_run_output_ansi.log`
 - GitHub 网页可读版本：
   - 纯文本（无转义）：[`main_run_output.txt`](main_run_output.txt)
