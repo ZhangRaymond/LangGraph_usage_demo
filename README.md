@@ -15,6 +15,30 @@
 - LLM（OpenAI 兼容接口封装）：[llm.py](src/langgraph_ark_demo/llm.py)
 - 工具实现：[`src/langgraph_ark_demo/tool/`](src/langgraph_ark_demo/tool/)
 
+## 目录结构
+
+```text
+.
+├── .gitignore 
+├── pyproject.toml 
+├── requirements.txt
+├── main_run_output_ansi.log  # 一次真实运行日志（带 ANSI 颜色码，适合本地 less -R）
+├── main_run_output.txt       # 同一份日志的纯文本版（GitHub 网页直接可读）
+├── main_run_output.svg       # 同一份日志的彩色预览（SVG，GitHub 直接显示）
+└── src/
+    └── langgraph_ark_demo/
+        ├── __init__.py       # 包入口（让 python -m / import 正常工作）
+        ├── main.py           # Demo 入口：跑 5 组示例 prompt，并打印每一步 messages 变化
+        ├── graph.py          # 图定义：StateGraph + ToolNode + tools_condition + MemorySaver
+        ├── llm.py            # LLM 封装：从 LLM_* 环境变量读取 base_url/api_key/model
+        ├── tools.py          # 工具集合入口：把各个 tool 组装成列表给 ToolNode/LLM 绑定
+        └── tool/             # 具体工具实现目录（每个函数都是一个可被调用的 tool）
+            ├── __init__.py   # 导出工具并提供 all_tools()
+            ├── weather.py    # get_weather：调用 open-meteo 查询天气
+            ├── calculator.py # calculator：执行安全的表达式计算示例
+            └── company_profile.py # top_internet_giant_profile：公司简介查询示例
+```
+
 ## 环境要求
 
 - Python >= 3.10
@@ -51,7 +75,7 @@ pip install -e .
 - `LLM_BASE_URL`（默认 `https://ark.cn-beijing.volces.com/api/v3`）
 - `LLM_TEMPERATURE`（默认 `0.2`）
 
-示例：
+.env文件：
 
 ```bash
 export LLM_API_KEY="your_api_key"
